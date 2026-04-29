@@ -3,13 +3,14 @@
 <suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
   <listeners>
     <listener class-name="testComponant.Listeners"/>
+    <listener class-name="testComponant.RetryListener"/>
   </listeners>
   <test thread-count="5" name="Test(failed)">
     <classes>
       <class name="testClasses.LoginTest">
         <methods>
+          <include name="verifyUserOnLoginPageWithWrongUrl"/>
           <include name="setup"/>
-          <include name="verifyLogin"/>
         </methods>
       </class> <!-- testClasses.LoginTest -->
     </classes>

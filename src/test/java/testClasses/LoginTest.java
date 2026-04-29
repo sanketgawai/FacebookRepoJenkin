@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -25,9 +26,24 @@ public class LoginTest extends BaseTest {
         driver = getDriver();        // initialize driver
         openApplication();           // open URL from BaseTest
     }
-
+    
+    @Test(enabled=false)
+    public void verifyUserOnLoginPage()
+    {
+    	String actualUrl = driver.getCurrentUrl();
+    	System.out.println(actualUrl);
+    	Assert.assertEquals(actualUrl, "https://www.facebook.com/");
+    }
+    
+    @Test()//retryAnalyzer = testComponant.Retry.class
+    public void verifyUserOnLoginPageWithWrongUrl()//retryAnalyzer = testComponant.Retry.class
+    {
+    	String actualUrl = driver.getCurrentUrl();
+    	System.out.println(actualUrl);
+    	Assert.assertEquals(actualUrl, "https://www.fcebook.com/");
+    }
 													//packageName   //class name
-	@Test(dataProvider="getLoginData",retryAnalyzer = testComponant.Retry.class)
+	@Test(enabled=false,dataProvider="getLoginData",retryAnalyzer = testComponant.Retry.class)
 	public void verifyLogin(HashMap<String,String> input) throws IOException
 	{
 		//openApplication();

@@ -22,60 +22,60 @@ public class BaseTest {
     public WebDriver driver;
 
     // ================= DRIVER SETUP =================
-//    public WebDriver getDriver() throws IOException {
-//
-//        String browserName = getProperties("browserName");
-//        WebDriver driver;
-//
-//        if (browserName.equalsIgnoreCase("chrome")) {
-//            WebDriverManager.chromedriver().setup();
-//            driver = new ChromeDriver();
-//        } else if (browserName.equalsIgnoreCase("firefox")) {
-//            WebDriverManager.firefoxdriver().setup();
-//            driver = new FirefoxDriver();
-//        } else {
-//            WebDriverManager.edgedriver().setup();
-//            driver = new EdgeDriver();
-//        }
-//
-//        driver.manage().window().maximize();
-//        driver.manage().deleteAllCookies();
-//
-//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-//        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
-//
-//        return driver;
-//    }
-
     public WebDriver getDriver() throws IOException {
 
-        String browser = getProperties("browserName");
-        String healing = getProperties("healing");
+        String browserName = getProperties("browserName");
+        WebDriver driver;
 
-        WebDriver rawDriver;
-
-        if (browser.equalsIgnoreCase("chrome")) {
+        if (browserName.equalsIgnoreCase("chrome")) {
             WebDriverManager.chromedriver().setup();
-            rawDriver = new ChromeDriver();
-        } else {
+            driver = new ChromeDriver();
+        } else if (browserName.equalsIgnoreCase("firefox")) {
             WebDriverManager.firefoxdriver().setup();
-            rawDriver = new FirefoxDriver();
-        }
-
-        // ================= HEALING =================
-        if (healing.equalsIgnoreCase("true")) {
-
-            driver = SelfHealingDriver.create(rawDriver);
-
+            driver = new FirefoxDriver();
         } else {
-            driver = rawDriver;
+            WebDriverManager.edgedriver().setup();
+            driver = new EdgeDriver();
         }
 
         driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
+
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
 
         return driver;
     }
+
+//    public WebDriver getDriver() throws IOException {
+//
+//        String browser = getProperties("browserName");
+//        String healing = getProperties("healing");
+//
+//        WebDriver rawDriver;
+//
+//        if (browser.equalsIgnoreCase("chrome")) {
+//            WebDriverManager.chromedriver().setup();
+//            rawDriver = new ChromeDriver();
+//        } else {
+//            WebDriverManager.firefoxdriver().setup();
+//            rawDriver = new FirefoxDriver();
+//        }
+//
+//        // ================= HEALING =================
+//        if (healing.equalsIgnoreCase("true")) {
+//
+//            driver = SelfHealingDriver.create(rawDriver);
+//
+//        } else {
+//            driver = rawDriver;
+//        }
+//
+//        driver.manage().window().maximize();
+//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+//
+//        return driver;
+//    }
     
     public void openApplication() {
         driver.get("https://www.facebook.com/");
@@ -105,6 +105,7 @@ public class BaseTest {
                 + ".png");
 
         FileUtils.copyFile(src, dest);
+        
         return dest.getAbsolutePath();
     }
 
